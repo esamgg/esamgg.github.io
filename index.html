@@ -78,10 +78,69 @@
         z-index: 2;
       }
 
+      .feature {
+        margin: 0 auto;
+        max-width: 1180px;
+        padding: clamp(48px, 9vw, 104px) clamp(20px, 5vw, 64px) 0;
+        width: 100%;
+      }
+
+      .feature a {
+        display: grid;
+        align-items: center;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: inherit;
+        text-decoration: none;
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+        transition: border-color .38s ease, background .38s ease, box-shadow .38s ease;
+        animation: rise .7s cubic-bezier(.22,.8,.3,1) both;
+      }
+
+      .feature a:hover,
+      .feature a:focus-visible {
+        background: var(--card-hover);
+        border-color: var(--line-hover);
+        box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px -32px rgba(0,0,0,1);
+        outline: none;
+      }
+
+      .feature img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .feature .caption {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 28px clamp(22px, 3vw, 40px);
+      }
+
+      .feature .title {
+        color: #f2efeb;
+        font-size: clamp(17px, 2vw, 21px);
+        font-weight: 600;
+        line-height: 1.8;
+      }
+
+      .feature .more {
+        color: var(--muted);
+        font-size: 14px;
+        transition: color .38s ease;
+      }
+
+      .feature a:hover .more,
+      .feature a:focus-visible .more { color: var(--text); }
+
       .hero {
         margin: 0 auto;
         max-width: 1180px;
-        padding: clamp(48px, 9vw, 104px) clamp(20px, 5vw, 64px) 4px;
+        padding: clamp(40px, 7vw, 72px) clamp(20px, 5vw, 64px) 4px;
         width: 100%;
       }
 
@@ -220,6 +279,11 @@
         to   { opacity: 1; transform: translateY(0); }
       }
 
+      @media (max-width: 760px) {
+        .feature a { grid-template-columns: 1fr; }
+        .feature .caption { padding: 22px; }
+      }
+
       @media (max-width: 650px) {
         main { padding-bottom: 64px; }
         .box { padding: 24px 22px; }
@@ -236,6 +300,16 @@
 
   <body>
     <div class="shell">
+      <section class="feature">
+        <a href="/ayah/">
+          <img src="/ayah/Ayah.jpeg" width="1560" height="703" alt="سورة الإسراء: إن هذا القرآن يهدي للتي هي أقوم ويبشر المؤمنين الذين يعملون الصالحات أن لهم أجرا كبيرا">
+          <span class="caption">
+            <span class="title">تفسير قوله تعالى: ﴿إن هذا القرآن يهدي للتي هي أقوم﴾</span>
+            <span class="more">اقرأ وحمّل ←</span>
+          </span>
+        </a>
+      </section>
+
       <section class="hero">
         <h1>كلمات</h1>
       </section>
