@@ -79,6 +79,9 @@
       }
 
       .feature {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         margin: 0 auto;
         max-width: 1180px;
         padding: clamp(48px, 9vw, 104px) clamp(20px, 5vw, 64px) 0;
@@ -86,9 +89,8 @@
       }
 
       .feature a {
-        display: grid;
-        align-items: center;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        display: flex;
+        flex-direction: column;
         overflow: hidden;
         background: var(--card);
         border: 1px solid var(--line);
@@ -108,22 +110,55 @@
         outline: none;
       }
 
+      .feature a + a { animation-delay: .08s; }
+
+      /* Same cream as the ayah image, so both pictures sit on one tone. */
+      .feature .pic {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 2 / 1;
+        background: #fffcf7;
+      }
+
       .feature img {
         display: block;
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Black-on-white picture: show it as brown ink on parchment. */
+      .feature .pic.framed {
+        position: relative;
+        isolation: isolate;
+        padding: 5% 8%;
+        background: #f8f0e2;
+      }
+
+      .feature .pic.framed img { mix-blend-mode: multiply; }
+
+      .feature .pic.framed::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #6b4a2b;
+        mix-blend-mode: lighten;
+        pointer-events: none;
       }
 
       .feature .caption {
         display: flex;
+        flex: 1;
         flex-direction: column;
+        justify-content: space-between;
         gap: 14px;
-        padding: 28px clamp(22px, 3vw, 40px);
+        padding: 22px clamp(20px, 2.5vw, 28px) 24px;
       }
 
       .feature .title {
         color: #f2efeb;
-        font-size: clamp(17px, 2vw, 21px);
+        font-size: clamp(16px, 1.8vw, 19px);
         font-weight: 600;
         line-height: 1.8;
       }
@@ -280,8 +315,7 @@
       }
 
       @media (max-width: 760px) {
-        .feature a { grid-template-columns: 1fr; }
-        .feature .caption { padding: 22px; }
+        .feature { grid-template-columns: 1fr; }
       }
 
       @media (max-width: 650px) {
@@ -302,9 +336,16 @@
     <div class="shell">
       <section class="feature">
         <a href="/ayah/">
-          <img src="/ayah/Ayah.jpeg" width="1560" height="703" alt="سورة الإسراء: إن هذا القرآن يهدي للتي هي أقوم ويبشر المؤمنين الذين يعملون الصالحات أن لهم أجرا كبيرا">
+          <span class="pic"><img src="/ayah/Ayah.jpeg" width="1560" height="703" alt="سورة الإسراء: إن هذا القرآن يهدي للتي هي أقوم ويبشر المؤمنين الذين يعملون الصالحات أن لهم أجرا كبيرا"></span>
           <span class="caption">
             <span class="title">تفسير قوله تعالى: ﴿إن هذا القرآن يهدي للتي هي أقوم﴾</span>
+            <span class="more">اقرأ وحمّل ←</span>
+          </span>
+        </a>
+        <a href="/tawhed/">
+          <span class="pic framed"><img src="/tawhed/Tawhed.png" width="604" height="364" alt="كتاب توحيد الألوهية"></span>
+          <span class="caption">
+            <span class="title">قاعدة جليلة في توحيد الله — ابن تيمية</span>
             <span class="more">اقرأ وحمّل ←</span>
           </span>
         </a>
